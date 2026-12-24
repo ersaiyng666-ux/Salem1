@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Супермаркет Сәлем</title>
+<meta name="claude:search" content="Сайт супермаркета «Сәлем» в Астане: каталог с поиском, контакты. Красно-белый интернет-магазин продуктов с демонстрационными ценами.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Unbounded:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--red:#d7192d;--bg:#f7f7f8;--card:#fff;--ink:#24262b;--mute:#70747d;--line:#e8e8ec;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#17181b;--card:#222429;--ink:#f3f3f5;--mute:#a2a6af;--line:#33363d;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#17181b;--card:#222429;--ink:#f3f3f5;--mute:#a2a6af;--line:#33363d;color-scheme:dark}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:calc(80px + env(safe-area-inset-top,0px))}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.5 Manrope,system-ui,sans-serif;padding-bottom:70px}
+body:before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;transition:transform .15s,background .2s}button:active{transform:scale(.95)}
+a{color:inherit;text-decoration:none}:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.w{max-width:1140px;margin:auto;padding:0 16px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--card) 85%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header .w{display:flex;gap:20px;align-items:center;height:68px}
+.logo{font-weight:800;font-size:26px;color:var(--red);margin-right:auto}
+nav{display:flex;gap:20px;font-weight:600}
+.btn{display:inline-block;background:var(--red);color:#fff;border-radius:16px;padding:11px 18px;font-weight:800}
+.hero{margin-top:18px;border-radius:24px;background:linear-gradient(125deg,#e52436,#9d0b1d);color:#fff;padding:44px 28px;display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:center;overflow:hidden}
+h1{font-size:clamp(32px,6vw,60px);line-height:1.08;font-weight:800}.hero p{margin:14px 0 24px;max-width:42ch}
+.hero .btn{background:#fff;color:#b10f22}
+.food{font-size:clamp(46px,8vw,92px);text-align:center;line-height:1.25;filter:drop-shadow(0 14px 14px #0005)}
+h2{font-size:28px;margin:40px 0 14px}
+input,select{width:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0}
+.chips button{white-space:nowrap;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 16px;font-weight:600}
+.chips button.on{background:#34373e;border-color:#34373e;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.item{background:var(--card);border-radius:20px;padding:10px;display:flex;flex-direction:column;gap:6px;box-shadow:0 8px 26px #24262b12;animation:in .4s both;transition:transform .2s,box-shadow .2s}
+.item:hover{transform:translateY(-4px);box-shadow:0 16px 32px #24262b22}
+.pic{aspect-ratio:4/3;border-radius:16px;background:radial-gradient(circle,#fff,#f1e9ea);display:grid;place-items:center;font-size:64px;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover}
+.item b{font-size:18px}.item .btn{margin-top:auto;padding:9px;font-size:14px}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.panel{background:var(--card);border-radius:24px;padding:20px}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:14px}.info p{margin-bottom:12px}
+.map{min-height:220px;border-radius:24px;display:grid;place-content:center;text-align:center;gap:10px;background-color:var(--card);background-image:linear-gradient(var(--line) 2px,transparent 2px),linear-gradient(90deg,var(--line) 2px,transparent 2px);background-size:44px 44px}
+#shade{position:fixed;inset:0;background:#0007;z-index:19;opacity:0;visibility:hidden;transition:.3s}
+aside{position:fixed;z-index:20;top:0;bottom:0;right:0;width:min(400px,100%);background:var(--card);padding:calc(18px + env(safe-area-inset-top,0px)) 18px calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px;transform:translateX(100%);visibility:hidden;transition:.35s}
+.open aside{transform:none;visibility:visible}.open #shade{opacity:1;visibility:visible}
+.row{display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}.row span{flex:1;min-width:0}
+.row button{background:var(--bg);border-radius:10px;min-width:34px;height:34px;padding:0 8px}.row input{width:100px;padding:6px 8px}
+#lines{flex:1;overflow:auto}
+#toast{position:fixed;z-index:30;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));background:#34373e;color:#fff;border-radius:16px;padding:12px 18px;width:max-content;max-width:90%;transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:.3s}#toast.show{opacity:1;transform:translate(-50%,0)}
+#bar{display:none}footer{text-align:center;color:var(--mute);padding:30px 16px}
+@media(max-width:700px){nav,header .btn{display:none}.hero,.info{grid-template-columns:1fr}.hero{padding:30px 20px}.grid{grid-template-columns:1fr 1fr;gap:10px}
+#bar{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;z-index:8;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);text-align:center;font-weight:600;font-size:13px}#bar>*{padding:18px 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+h1,h2,.logo{font-family:Unbounded,Manrope,sans-serif;font-weight:600;letter-spacing:-.02em}h1{font-size:clamp(28px,5vw,50px);line-height:1.18}h2{font-size:24px;margin-top:52px}
+.hero{min-height:380px;background:radial-gradient(circle at 82% 25%,#ff6b6b88,transparent 45%),linear-gradient(125deg,#d7192d,#7d0715);box-shadow:0 24px 50px #9d0b1d40}
+.btn{box-shadow:0 8px 18px #d7192d30;transition:transform .2s,box-shadow .2s,filter .2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 12px 24px #d7192d45}.btn:active{transform:scale(.96)}
+.grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}.item{border-radius:24px;border:1px solid var(--line);box-shadow:0 10px 30px #24262b0d}.item b{font-size:20px}
+.pic{aspect-ratio:1;font-size:100px;border-radius:18px;background:radial-gradient(circle at 50% 35%,#fff,var(--t,#f6eaea))}.pic>*{transition:transform .35s}.item:hover .pic>*{transform:scale(1.08)}
+.c0{--t:#dff0d8}.c1{--t:#e2edf8}.c2{--t:#fdeccf}.c3{--t:#f3e3cc}.c4{--t:#f8dfe8}.c5{--t:#eee8d5}.c6{--t:#f8ddd8}
+.sk{height:320px;border-radius:24px;background:linear-gradient(100deg,var(--card) 30%,var(--line) 50%,var(--card) 70%) 0/300% 100%;animation:sk 1.2s linear infinite}@keyframes sk{from{background-position:100%}to{background-position:0}}
+#load{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:var(--bg);color:var(--red);font:600 40px Unbounded,sans-serif;animation:out .4s .7s forwards}@keyframes out{to{opacity:0;visibility:hidden}}
+aside{border-radius:24px 0 0 24px;box-shadow:-20px 0 50px #0003;transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility .45s}#shade{backdrop-filter:blur(4px)}
+#toast{background:color-mix(in srgb,var(--card) 88%,transparent);color:var(--ink);backdrop-filter:blur(16px);border:1px solid var(--line);box-shadow:0 16px 40px #0003;font-weight:600}
+.n{display:inline-block;min-width:22px;border-radius:99px;background:#fff;color:#b10f22;font-size:12px;text-align:center}
+@media(max-width:700px){.grid{grid-template-columns:1fr 1fr;gap:10px}.pic{font-size:68px}.item b{font-size:17px}.sk{height:250px}.hero{min-height:0}
+#bar{left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom,0px));padding:0;border:1px solid var(--line);border-radius:22px;background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(18px);box-shadow:0 12px 34px #0003}#bar>*{padding:9px 0}#bar i{display:block;font-style:normal;font-size:21px}#bar .n{background:var(--red);color:#fff}body{padding-bottom:90px}}
+@media(prefers-reduced-motion:reduce){#load{display:none}}
+.c7{--t:#dcecff}.c8{--t:#e6e2f8}.c9{--t:#fff1c2}small{color:var(--mute)}
+.pic>span:has(img){width:100%;height:100%}
+.pic{background:#f4f4f6}.pic:has(img){background:#fff}.pic>span:has(.ph){width:100%;height:100%}.ph{display:grid;place-items:center;height:100%;padding:12px;text-align:center;font-size:17px;line-height:1.3;font-weight:800;color:#b10f22}
+html,body{overflow-x:clip;max-width:100%;overscroll-behavior-x:none}.item,.hero>*,.info>*{min-width:0}.item span,.item b{overflow-wrap:anywhere}.chips{overscroll-behavior-x:contain}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero,.info{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){#bar{padding-left:6px;padding-right:6px;border-radius:32px;touch-action:none;user-select:none;-webkit-user-select:none;backdrop-filter:blur(22px) saturate(1.8);transition:transform .5s cubic-bezier(.3,1.3,.5,1)}
+#bar:before{content:"";position:absolute;top:5px;bottom:5px;left:6px;width:calc((100% - 12px)/3);border-radius:26px;background:color-mix(in srgb,var(--ink) 11%,transparent);box-shadow:inset 0 1px 1px #ffffff55,inset 0 -1px 1px #0002;translate:calc(var(--x,0)*100%) 0;transition:translate .55s cubic-bezier(.32,1.5,.5,1),scale .25s}
+#bar.drag:before{scale:1.1 1.14;transition:scale .2s}#bar>*{position:relative;-webkit-user-drag:none;-webkit-tap-highlight-color:transparent}#bar i{transition:scale .45s cubic-bezier(.3,1.8,.5,1)}#bar .on i{scale:1.2}#bar.small{transform:translateY(5px) scale(.9)}}
+.open24{display:inline-flex;align-items:center;gap:8px;background:#ffffff22;border:1px solid #ffffff44;border-radius:99px;padding:6px 14px;margin-bottom:16px;font-weight:600;font-size:13px}.open24:before{content:"";width:8px;height:8px;border-radius:50%;background:#5dff9b}
+#catalog .chips{position:sticky;top:calc(69px + env(safe-area-inset-top,0px));z-index:5;margin:0 -16px 8px;padding:10px 16px;background:var(--bg)}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:10px}.grid h3{grid-column:1/-1;margin:22px 0 4px;font:600 17px Unbounded,Manrope,sans-serif}
+.item{flex-direction:row;align-items:center;gap:14px;padding:12px 16px 12px 12px;border-radius:20px}.item:hover{transform:translateY(-2px)}.item i{flex:none;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-style:normal;font-size:28px;background:var(--t)}.item span{flex:1;font-weight:600;line-height:1.3}.item b{font-size:16px;white-space:nowrap;overflow-wrap:normal}.item b small{font-weight:400;font-size:12px}.sk{height:80px;border-radius:20px}
+</style></head><body><div id="load" aria-hidden="true">Сәлем</div>
+<header><div class="w"><a class="logo" href="#home">Сәлем</a><nav><a href="#catalog">Каталог</a><a href="#contacts">Контакты</a></nav></div></header>
+<main class="w">
+<section class="hero" id="home"><div><div class="open24">Открыто круглосуточно</div><h1>Супермаркет Сәлем</h1><p>Свежие продукты для дома в Астане.</p><div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="#catalog">Смотреть каталог</a><a class="btn" style="background:#ffffff26;color:#fff;border:1px solid #fff8" href="https://2gis.kz/astana/geo/70000001075948594" target="_blank" rel="noopener">📍 Маршрут в 2ГИС</a></div></div><div class="food" aria-hidden="true">🥬🍅🥖<br>🧀🍎🥛</div></section>
+<section id="catalog"><h2>Каталог</h2><input id="q" type="search" placeholder="Найти продукт" aria-label="Поиск"><div class="chips" id="chips"></div><div class="grid" id="grid"></div></section>
+<section id="contacts"><h2>Контакты</h2><div class="info"><div class="panel"><p><b>Адрес</b><br>г. Астана, ЖК Sat City, блок L</p><p><b>Телефон</b><br><a href="tel:+77056021745">+7 705 602 1745</a></p><p><b>График работы</b><br>Круглосуточно</p></div><div class="map"><b>📍 Астана</b><span>ЖК Sat City, блок L</span><a class="btn" href="https://2gis.kz/astana/geo/70000001075948594" target="_blank" rel="noopener">Открыть 2ГИС</a></div></div></section>
+</main><footer>Супермаркет «Сәлем». Цены демонстрационные и требуют проверки.</footer>
+<div id="bar"><a href="#home"><i>🏠</i>Главная</a><a href="#catalog"><i>🛍️</i>Каталог</a><a href="#contacts"><i>📍</i>Контакты</a></div>
+<div id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),cats=["Овощи и фрукты","Молочные продукты","Мясо и птица","Хлеб и выпечка","Бакалея","Напитки","Сладости","Замороженные продукты","Бытовая химия","Яйца, соусы и консервы"],icons=["🥕","🥛","🥩","🥖","🌾","🧃","🍫","❄️","🧴","🥚"];
+const goods=[{"id":"1","t":"Картофель","p":203,"c":0,"e":"🥔","u":"кг"},{"id":"2","t":"Морковь","p":186,"c":0,"e":"🥕","u":"кг"},{"id":"3","t":"Лук","p":186,"c":0,"e":"🧅","u":"кг"},{"id":"4","t":"Капуста","p":189,"c":0,"e":"🥬","u":"кг"},{"id":"5","t":"Помидоры","p":763,"c":0,"e":"🍅","u":"кг"},{"id":"6","t":"Огурцы","p":1111,"c":0,"e":"🥒","u":"кг"},{"id":"7","t":"Свёкла","p":250,"c":0,"e":"🫜","u":"кг"},{"id":"8","t":"Чеснок","p":1200,"c":0,"e":"🧄","u":"кг"},{"id":"9","t":"Яблоки","p":580,"c":0,"e":"🍎","u":"кг"},{"id":"10","t":"Бананы","p":1000,"c":0,"e":"🍌","u":"кг"},{"id":"11","t":"Апельсины","p":1100,"c":0,"e":"🍊","u":"кг"},{"id":"12","t":"Мандарины","p":1200,"c":0,"e":"🍊","u":"кг"},{"id":"13","t":"Лимоны","p":1500,"c":0,"e":"🍋","u":"кг"},{"id":"14","t":"Груши","p":1200,"c":0,"e":"🍐","u":"кг"},{"id":"15","t":"Виноград","p":2000,"c":0,"e":"🍇","u":"кг"},{"id":"16","t":"Молоко 1 л","p":847,"c":1,"e":"🥛","u":""},{"id":"17","t":"Кефир 1 л","p":609,"c":1,"e":"🥛","u":""},{"id":"18","t":"Сметана 400 г","p":902,"c":1,"e":"🥣","u":""},{"id":"19","t":"Творог 200 г","p":565,"c":1,"e":"🥣","u":""},{"id":"20","t":"Сыр 200 г","p":1354,"c":1,"e":"🧀","u":""},{"id":"21","t":"Масло сливочное 200 г","p":1285,"c":1,"e":"🧈","u":""},{"id":"22","t":"Йогурт 250 г","p":450,"c":1,"e":"🍶","u":""},{"id":"23","t":"Ряженка 500 мл","p":450,"c":1,"e":"🥛","u":""},{"id":"24","t":"Сгущёнка 380 г","p":850,"c":1,"e":"🥫","u":""},{"id":"25","t":"Сливки 200 мл","p":650,"c":1,"e":"🥛","u":""},{"id":"26","t":"Говядина с костями","p":3702,"c":2,"e":"🍖","u":"кг"},{"id":"27","t":"Говядина без костей","p":5855,"c":2,"e":"🥩","u":"кг"},{"id":"28","t":"Конина","p":4398,"c":2,"e":"🥩","u":"кг"},{"id":"29","t":"Баранина","p":4597,"c":2,"e":"🍖","u":"кг"},{"id":"30","t":"Курица","p":1973,"c":2,"e":"🐔","u":"кг"},{"id":"31","t":"Куриные окорочка","p":1943,"c":2,"e":"🍗","u":"кг"},{"id":"32","t":"Куриное филе","p":2700,"c":2,"e":"🍗","u":"кг"},{"id":"33","t":"Фарш","p":4942,"c":2,"e":"🥩","u":"кг"},{"id":"34","t":"Сосиски","p":1800,"c":2,"e":"🌭","u":"кг"},{"id":"35","t":"Колбаса","p":2800,"c":2,"e":"🌭","u":"кг"},{"id":"36","t":"Белый хлеб","p":217,"c":3,"e":"🍞","u":"кг"},{"id":"37","t":"Батон","p":250,"c":3,"e":"🥖","u":""},{"id":"38","t":"Чёрный хлеб","p":300,"c":3,"e":"🍞","u":""},{"id":"39","t":"Тандыр нан","p":250,"c":3,"e":"🫓","u":""},{"id":"40","t":"Лепёшка","p":200,"c":3,"e":"🫓","u":""},{"id":"41","t":"Булочка","p":150,"c":3,"e":"🥯","u":""},{"id":"42","t":"Круассан","p":450,"c":3,"e":"🥐","u":""},{"id":"43","t":"Печенье","p":900,"c":3,"e":"🍪","u":"кг"},{"id":"44","t":"Торт","p":3500,"c":3,"e":"🎂","u":"кг"},{"id":"45","t":"Пирожок","p":250,"c":3,"e":"🥟","u":""},{"id":"46","t":"Рис","p":573,"c":4,"e":"🍚","u":"кг"},{"id":"47","t":"Гречка","p":600,"c":4,"e":"🌾","u":"кг"},{"id":"48","t":"Мука","p":289,"c":4,"e":"🌾","u":"кг"},{"id":"49","t":"Макароны","p":602,"c":4,"e":"🍝","u":"кг"},{"id":"50","t":"Сахар","p":387,"c":4,"e":"🍬","u":"кг"},{"id":"51","t":"Соль","p":98,"c":4,"e":"🧂","u":"кг"},{"id":"52","t":"Подсолнечное масло","p":913,"c":4,"e":"🌻","u":"л"},{"id":"53","t":"Чай","p":5883,"c":4,"e":"🍵","u":"кг"},{"id":"54","t":"Кофе 100 г","p":1500,"c":4,"e":"☕","u":""},{"id":"55","t":"Овсянка 500 г","p":500,"c":4,"e":"🥣","u":""},{"id":"56","t":"Вода 0,5 л","p":200,"c":5,"e":"💧","u":""},{"id":"57","t":"Вода 1,5 л","p":350,"c":5,"e":"💧","u":""},{"id":"58","t":"Сок 1 л","p":750,"c":5,"e":"🧃","u":""},{"id":"59","t":"Лимонад 1 л","p":600,"c":5,"e":"🥤","u":""},{"id":"60","t":"Холодный чай 0,5 л","p":450,"c":5,"e":"🧋","u":""},{"id":"61","t":"Минеральная вода 1 л","p":300,"c":5,"e":"💧","u":""},{"id":"62","t":"Компот 1 л","p":500,"c":5,"e":"🍹","u":""},{"id":"63","t":"Какао 100 г","p":800,"c":5,"e":"☕","u":""},{"id":"64","t":"Газированная вода 1 л","p":300,"c":5,"e":"🫧","u":""},{"id":"65","t":"Морс 1 л","p":650,"c":5,"e":"🍒","u":""},{"id":"66","t":"Шоколад","p":650,"c":6,"e":"🍫","u":""},{"id":"67","t":"Конфеты","p":2000,"c":6,"e":"🍬","u":"кг"},{"id":"68","t":"Мармелад","p":700,"c":6,"e":"🍬","u":""},{"id":"69","t":"Вафли","p":600,"c":6,"e":"🧇","u":""},{"id":"70","t":"Пряники","p":700,"c":6,"e":"🍪","u":"кг"},{"id":"71","t":"Зефир","p":800,"c":6,"e":"🍥","u":""},{"id":"72","t":"Халва","p":900,"c":6,"e":"🍯","u":"кг"},{"id":"73","t":"Шоколадный батончик","p":350,"c":6,"e":"🍫","u":""},{"id":"74","t":"Жевательная резинка","p":250,"c":6,"e":"🍬","u":""},{"id":"75","t":"Чипсы","p":600,"c":6,"e":"🍟","u":""},{"id":"76","t":"Пельмени 500 г","p":1200,"c":7,"e":"🥟","u":""},{"id":"77","t":"Вареники 500 г","p":950,"c":7,"e":"🥟","u":""},{"id":"78","t":"Замороженные овощи 400 г","p":900,"c":7,"e":"🥦","u":""},{"id":"79","t":"Мороженое","p":450,"c":7,"e":"🍦","u":""},{"id":"80","t":"Наггетсы 500 г","p":1500,"c":7,"e":"🍗","u":""},{"id":"81","t":"Тесто слоёное 500 г","p":800,"c":7,"e":"🥐","u":""},{"id":"82","t":"Рыба замороженная","p":1429,"c":7,"e":"🐟","u":"кг"},{"id":"83","t":"Котлеты 500 г","p":1300,"c":7,"e":"🧆","u":""},{"id":"84","t":"Хинкали 500 г","p":1400,"c":7,"e":"🥟","u":""},{"id":"85","t":"Пицца замороженная","p":1800,"c":7,"e":"🍕","u":""},{"id":"86","t":"Стиральный порошок 1 кг","p":1200,"c":8,"e":"🧺","u":""},{"id":"87","t":"Средство для посуды 500 мл","p":650,"c":8,"e":"🧽","u":""},{"id":"88","t":"Мыло","p":200,"c":8,"e":"🧼","u":""},{"id":"89","t":"Шампунь 400 мл","p":1200,"c":8,"e":"🧴","u":""},{"id":"90","t":"Зубная паста","p":700,"c":8,"e":"🦷","u":""},{"id":"91","t":"Зубная щётка","p":500,"c":8,"e":"🪥","u":""},{"id":"92","t":"Туалетная бумага","p":250,"c":8,"e":"🧻","u":""},{"id":"93","t":"Бумажные полотенца","p":500,"c":8,"e":"🧻","u":""},{"id":"94","t":"Мешки для мусора","p":450,"c":8,"e":"🗑️","u":""},{"id":"95","t":"Средство для пола","p":900,"c":8,"e":"🪣","u":""},{"id":"96","t":"Яйца 10 шт.","p":573,"c":9,"e":"🥚","u":""},{"id":"97","t":"Майонез 400 г","p":650,"c":9,"e":"🫙","u":""},{"id":"98","t":"Кетчуп 300 г","p":500,"c":9,"e":"🍅","u":""},{"id":"99","t":"Кукуруза консервированная","p":550,"c":9,"e":"🌽","u":""},{"id":"100","t":"Тунец консервированный","p":1000,"c":9,"e":"🐟","u":""}];
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{toast('Не удалось сохранить в браузере');return false}};
+let cat=-1,timer;
+const unit=g=>g.u?'/'+g.u:'',money=n=>n.toLocaleString('ru-RU')+' ₸',esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const pic=g=>g.img?`<img src="${esc(g.img)}" alt="${esc(g.t)}">`:`<span class="ph">${esc(g.t)}</span>`;
+function toast(m){$('#toast').textContent=m;$('#toast').classList.add('show');clearTimeout(timer);timer=setTimeout(()=>$('#toast').classList.remove('show'),2200)}
+function catalog(){
+ const sx=$('#chips').scrollLeft;
+ $('#chips').innerHTML=['Все',...cats].map((c,i)=>`<button data-cat="${i-1}" class="${i-1==cat?'on':''}">${i?icons[i-1]+' ':''}${c}</button>`).join('');
+ $('#chips').scrollLeft=sx;
+ const q=$('#q').value.trim().toLowerCase(),a=goods.filter(g=>(cat<0||g.c==cat)&&g.t.toLowerCase().includes(q));
+ $('#grid').innerHTML=a.map((g,i)=>`${cat<0&&g.c!=a[i-1]?.c?`<h3>${cats[g.c]}</h3>`:''}<article class="item" style="animation-delay:${Math.min(i,8)*45}ms"><i class="c${g.c}">${g.e}</i><span>${esc(g.t)}</span><b>${money(g.p)}<small>${unit(g)}</small></b></article>`).join('')||'<p>Ничего не найдено. Измените запрос или категорию.</p>';
+}
+document.onclick=e=>{const d=e.target.closest('button')?.dataset;if(d?.cat){cat=+d.cat;catalog()}};
+$('#q').oninput=catalog;
+$('#grid').innerHTML='<div class="sk"></div>'.repeat(8);setTimeout(catalog,600);
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!calm){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io.unobserve(x.target);x.target.animate([{opacity:0,transform:'translateY(28px)'},{opacity:1,transform:'none'}],{duration:600,easing:'ease-out'})}}));document.querySelectorAll('h2,.panel,.map').forEach(e=>io.observe(e))}
+const bar=$('#bar'),tabs=[...bar.children];
+let drag=false,moved=false,start=0,lock=0,last=0;
+function pick(i){bar.style.setProperty('--x',i);tabs.forEach((t,k)=>t.classList.toggle('on',k==i))}
+const pos=e=>{const r=bar.getBoundingClientRect();return Math.max(0,Math.min(2,(e.clientX-r.left-6)/((r.width-12)/3)-.5))};
+bar.onpointerdown=e=>{drag=true;moved=false;start=e.clientX};
+bar.onpointermove=e=>{if(!drag||(!moved&&Math.abs(e.clientX-start)<8))return;moved=true;bar.setPointerCapture(e.pointerId);bar.classList.add('drag');bar.style.setProperty('--x',pos(e))};
+bar.onpointerup=e=>{if(!drag)return;drag=false;bar.classList.remove('drag');if(!moved)return;const i=Math.round(pos(e));pick(i);lock=Date.now()+900;$(tabs[i].getAttribute('href')).scrollIntoView()};
+bar.onpointercancel=()=>{drag=false;bar.classList.remove('drag')};
+bar.addEventListener('click',e=>{if(moved){moved=false;e.preventDefault();e.stopPropagation();return}const i=tabs.indexOf(e.target.closest('#bar>*'));if(i>=0){pick(i);lock=Date.now()+900}},true);
+function sync(){pick($('#contacts').getBoundingClientRect().top<innerHeight*.7?2:$('#catalog').getBoundingClientRect().top<innerHeight*.4?1:0)}
+addEventListener('scroll',()=>{const y=scrollY;bar.classList.toggle('small',y>last&&y>200);last=y;if(!drag&&Date.now()>lock)sync()},{passive:true});
+sync();
+</script></body></html>
