@@ -47,7 +47,7 @@ aside{position:fixed;z-index:20;top:0;bottom:0;right:0;width:min(400px,100%);bac
 #toast{position:fixed;z-index:30;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));background:#34373e;color:#fff;border-radius:16px;padding:12px 18px;width:max-content;max-width:90%;transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:.3s}#toast.show{opacity:1;transform:translate(-50%,0)}
 #bar{display:none}footer{text-align:center;color:var(--mute);padding:30px 16px}
 @media(max-width:700px){nav,header .btn{display:none}.hero,.info{grid-template-columns:1fr}.hero{padding:30px 20px}.grid{grid-template-columns:1fr 1fr;gap:10px}
-#bar{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;z-index:8;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);text-align:center;font-weight:600;font-size:13px}#bar>*{padding:18px 0}}
+#bar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;z-index:8;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);text-align:center;font-weight:600;font-size:13px}#bar>*{padding:18px 0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 h1,h2,.logo{font-family:Unbounded,Manrope,sans-serif;font-weight:600;letter-spacing:-.02em}h1{font-size:clamp(28px,5vw,50px);line-height:1.18}h2{font-size:24px;margin-top:52px}
 .hero{min-height:380px;background:radial-gradient(circle at 82% 25%,#ff6b6b88,transparent 45%),linear-gradient(125deg,#d7192d,#7d0715);box-shadow:0 24px 50px #9d0b1d40}
@@ -69,20 +69,23 @@ aside{border-radius:24px 0 0 24px;box-shadow:-20px 0 50px #0003;transition:trans
 html,body{overflow-x:clip;max-width:100%;overscroll-behavior-x:none}.item,.hero>*,.info>*{min-width:0}.item span,.item b{overflow-wrap:anywhere}.chips{overscroll-behavior-x:contain}
 @media(max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero,.info{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){#bar{padding-left:6px;padding-right:6px;border-radius:32px;touch-action:none;user-select:none;-webkit-user-select:none;backdrop-filter:blur(22px) saturate(1.8);transition:transform .5s cubic-bezier(.3,1.3,.5,1)}
-#bar:before{content:"";position:absolute;top:5px;bottom:5px;left:6px;width:calc((100% - 12px)/3);border-radius:26px;background:color-mix(in srgb,var(--ink) 11%,transparent);box-shadow:inset 0 1px 1px #ffffff55,inset 0 -1px 1px #0002;translate:calc(var(--x,0)*100%) 0;transition:translate .55s cubic-bezier(.32,1.5,.5,1),scale .25s}
+#bar:before{content:"";position:absolute;top:5px;bottom:5px;left:6px;width:calc((100% - 12px)/4);border-radius:26px;background:color-mix(in srgb,var(--ink) 11%,transparent);box-shadow:inset 0 1px 1px #ffffff55,inset 0 -1px 1px #0002;translate:calc(var(--x,0)*100%) 0;transition:translate .55s cubic-bezier(.32,1.5,.5,1),scale .25s}
 #bar.drag:before{scale:1.1 1.14;transition:scale .2s}#bar>*{position:relative;-webkit-user-drag:none;-webkit-tap-highlight-color:transparent}#bar i{transition:scale .45s cubic-bezier(.3,1.8,.5,1)}#bar .on i{scale:1.2}#bar.small{transform:translateY(5px) scale(.9)}}
 .open24{display:inline-flex;align-items:center;gap:8px;background:#ffffff22;border:1px solid #ffffff44;border-radius:99px;padding:6px 14px;margin-bottom:16px;font-weight:600;font-size:13px}.open24:before{content:"";width:8px;height:8px;border-radius:50%;background:#5dff9b}
 #catalog .chips{position:sticky;top:calc(69px + env(safe-area-inset-top,0px));z-index:5;margin:0 -16px 8px;padding:10px 16px;background:var(--bg)}
 .grid{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:10px}.grid h3{grid-column:1/-1;margin:22px 0 4px;font:600 17px Unbounded,Manrope,sans-serif}
 .item{flex-direction:row;align-items:center;gap:14px;padding:12px 16px 12px 12px;border-radius:20px}.item:hover{transform:translateY(-2px)}.item i{flex:none;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-style:normal;font-size:28px;background:var(--t)}.item span{flex:1;font-weight:600;line-height:1.3}.item b{font-size:16px;white-space:nowrap;overflow-wrap:normal}.item b small{font-weight:400;font-size:12px}.sk{height:80px;border-radius:20px}
+aside{overflow-y:auto}#lines{flex:none}#order{display:grid;gap:10px}textarea{font:inherit;color:inherit;width:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px;resize:vertical}.add{flex:none;width:38px;height:38px;border-radius:12px;background:var(--red);color:#fff;font-size:22px;line-height:1}
 </style></head><body><div id="load" aria-hidden="true">Сәлем</div>
-<header><div class="w"><a class="logo" href="#home">Сәлем</a><nav><a href="#catalog">Каталог</a><a href="#contacts">Контакты</a></nav></div></header>
+<header><div class="w"><a class="logo" href="#home">Сәлем</a><nav><a href="#catalog">Каталог</a><a href="#contacts">Контакты</a></nav><button class="btn" data-cart>Корзина <span class="n">0</span></button></div></header>
 <main class="w">
 <section class="hero" id="home"><div><div class="open24">Открыто круглосуточно</div><h1>Супермаркет Сәлем</h1><p>Свежие продукты для дома в Астане.</p><div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="#catalog">Смотреть каталог</a><a class="btn" style="background:#ffffff26;color:#fff;border:1px solid #fff8" href="https://2gis.kz/astana/geo/70000001075948594" target="_blank" rel="noopener">📍 Маршрут в 2ГИС</a></div></div><div class="food" aria-hidden="true">🥬🍅🥖<br>🧀🍎🥛</div></section>
 <section id="catalog"><h2>Каталог</h2><input id="q" type="search" placeholder="Найти продукт" aria-label="Поиск"><div class="chips" id="chips"></div><div class="grid" id="grid"></div></section>
 <section id="contacts"><h2>Контакты</h2><div class="info"><div class="panel"><p><b>Адрес</b><br>г. Астана, ЖК Sat City, блок L</p><p><b>Телефон</b><br><a href="tel:+77056021745">+7 705 602 1745</a></p><p><b>График работы</b><br>Круглосуточно</p></div><div class="map"><b>📍 Астана</b><span>ЖК Sat City, блок L</span><a class="btn" href="https://2gis.kz/astana/geo/70000001075948594" target="_blank" rel="noopener">Открыть 2ГИС</a></div></div></section>
 </main><footer>Супермаркет «Сәлем». Цены демонстрационные и требуют проверки.</footer>
-<div id="bar"><a href="#home"><i>🏠</i>Главная</a><a href="#catalog"><i>🛍️</i>Каталог</a><a href="#contacts"><i>📍</i>Контакты</a></div>
+<div id="bar"><a href="#home"><i>🏠</i>Главная</a><a href="#catalog"><i>🛍️</i>Каталог</a><button data-cart><i>🛒</i>Корзина <span class="n">0</span></button><a href="#contacts"><i>📍</i>Контакты</a></div>
+<div id="shade"></div><aside aria-label="Корзина"><div style="display:flex;justify-content:space-between"><b>Корзина</b><button id="close">Закрыть</button></div><div id="lines"></div><b id="total"></b>
+<form id="order"><input name="name" placeholder="Ваше имя" autocomplete="name" required minlength="2" maxlength="60"><input name="phone" type="tel" placeholder="Телефон, +7…" autocomplete="tel" required maxlength="20"><input name="address" placeholder="Адрес доставки или «самовывоз»" required minlength="3" maxlength="200"><textarea name="comment" placeholder="Комментарий" maxlength="300"></textarea><button class="btn">Оформить заказ</button><small>Отправляя заказ, вы передаёте эти данные магазину.</small><p id="status" role="status"></p></form></aside>
 <div id="toast" role="status"></div>
 <script>
 const $=s=>document.querySelector(s),cats=["Овощи и фрукты","Молочные продукты","Мясо и птица","Хлеб и выпечка","Бакалея","Напитки","Сладости","Замороженные продукты","Бытовая химия","Яйца, соусы и консервы"],icons=["🥕","🥛","🥩","🥖","🌾","🧃","🍫","❄️","🧴","🥚"];
@@ -98,9 +101,41 @@ function catalog(){
  $('#chips').innerHTML=['Все',...cats].map((c,i)=>`<button data-cat="${i-1}" class="${i-1==cat?'on':''}">${i?icons[i-1]+' ':''}${c}</button>`).join('');
  $('#chips').scrollLeft=sx;
  const q=$('#q').value.trim().toLowerCase(),a=goods.filter(g=>(cat<0||g.c==cat)&&g.t.toLowerCase().includes(q));
- $('#grid').innerHTML=a.map((g,i)=>`${cat<0&&g.c!=a[i-1]?.c?`<h3>${cats[g.c]}</h3>`:''}<article class="item" style="animation-delay:${Math.min(i,8)*45}ms"><i class="c${g.c}">${g.e}</i><span>${esc(g.t)}</span><b>${money(g.p)}<small>${unit(g)}</small></b></article>`).join('')||'<p>Ничего не найдено. Измените запрос или категорию.</p>';
+ $('#grid').innerHTML=a.map((g,i)=>`${cat<0&&g.c!=a[i-1]?.c?`<h3>${cats[g.c]}</h3>`:''}<article class="item" style="animation-delay:${Math.min(i,8)*45}ms"><i class="c${g.c}">${g.e}</i><span>${esc(g.t)}</span><b>${money(g.p)}<small>${unit(g)}</small></b><button class="add" data-add="${g.id}" aria-label="Добавить в корзину: ${esc(g.t)}">+</button></article>`).join('')||'<p>Ничего не найдено. Измените запрос или категорию.</p>';
 }
-document.onclick=e=>{const d=e.target.closest('button')?.dataset;if(d?.cat){cat=+d.cat;catalog()}};
+// Адрес backend на Render (без / в конце)
+const API=''; // например 'https://ваш-сервис.onrender.com'
+let cart=load('salem-cart3',{});
+function basket(){
+ let sum=0,n=0;
+ $('#lines').innerHTML=Object.entries(cart).map(([id,k])=>{const g=goods.find(x=>x.id==id);if(!g){delete cart[id];return''}sum+=g.p*k;n+=k;
+ return`<div class="row"><span>${esc(g.t)}<br><b>${money(g.p*k)}</b></span><button data-q="${id}" data-d="-1" aria-label="Меньше">−</button>${k}${g.u?' '+g.u:''}<button data-q="${id}" data-d="1" aria-label="Больше">+</button><button data-q="${id}" data-d="-99" aria-label="Удалить">✕</button></div>`}).join('')||'<p>Корзина пуста.</p>';
+ $('#total').textContent='Итого: '+money(sum);document.querySelectorAll('.n').forEach(e=>e.textContent=n);store('salem-cart3',cart);
+}
+document.onclick=e=>{
+ const b=e.target.closest('button,#shade');if(!b)return;const d=b.dataset;
+ if(d.cat){cat=+d.cat;catalog()}
+ if('cart'in d)document.body.classList.add('open');
+ if(b.id=='close'||b.id=='shade')document.body.classList.remove('open');
+ if(d.add){cart[d.add]=Math.min(99,(cart[d.add]||0)+1);basket();toast('Добавлено в корзину')}
+ if(d.q){cart[d.q]=Math.min(99,cart[d.q]+ +d.d);if(cart[d.q]<1)delete cart[d.q];basket()}
+};
+document.onkeydown=e=>{if(e.key=='Escape')document.body.classList.remove('open')};
+$('#order').onsubmit=async e=>{
+ e.preventDefault();const f=e.target,btn=f.querySelector('button'),say=m=>$('#status').textContent=m;
+ const items=Object.entries(cart).map(([id,q])=>({id,q}));
+ if(!items.length)return say('Сначала добавьте товары.');
+ if(!API)return say('Приём заказов пока не подключён. Позвоните: +7 705 602 1745');
+ btn.disabled=true;say('Отправляем… Это может занять до минуты.');
+ try{
+  const r=await fetch(API+'/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...Object.fromEntries(new FormData(f)),items}),signal:AbortSignal.timeout(90000)});
+  const x=await r.json();if(!x.ok)return say(x.error);
+  cart={};basket();f.reset();say(`Заказ №${x.number} принят. Мы вам позвоним.`);
+ }catch{say('Нет ответа от сервера. Позвоните в магазин: +7 705 602 1745')}
+ finally{btn.disabled=false}
+};
+basket();
+if(API)fetch(API+'/health').catch(()=>{});
 $('#q').oninput=catalog;
 $('#grid').innerHTML='<div class="sk"></div>'.repeat(8);setTimeout(catalog,600);
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -108,13 +143,14 @@ if(!calm){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecti
 const bar=$('#bar'),tabs=[...bar.children];
 let drag=false,moved=false,start=0,lock=0,last=0;
 function pick(i){bar.style.setProperty('--x',i);tabs.forEach((t,k)=>t.classList.toggle('on',k==i))}
-const pos=e=>{const r=bar.getBoundingClientRect();return Math.max(0,Math.min(2,(e.clientX-r.left-6)/((r.width-12)/3)-.5))};
+const pos=e=>{const r=bar.getBoundingClientRect();return Math.max(0,Math.min(3,(e.clientX-r.left-6)/((r.width-12)/4)-.5))};
 bar.onpointerdown=e=>{drag=true;moved=false;start=e.clientX};
 bar.onpointermove=e=>{if(!drag||(!moved&&Math.abs(e.clientX-start)<8))return;moved=true;bar.setPointerCapture(e.pointerId);bar.classList.add('drag');bar.style.setProperty('--x',pos(e))};
-bar.onpointerup=e=>{if(!drag)return;drag=false;bar.classList.remove('drag');if(!moved)return;const i=Math.round(pos(e));pick(i);lock=Date.now()+900;$(tabs[i].getAttribute('href')).scrollIntoView()};
+bar.onpointerup=e=>{if(!drag)return;drag=false;bar.classList.remove('drag');if(!moved)return;const i=Math.round(pos(e));pick(i);lock=Date.now()+900;if(i==2)document.body.classList.add('open');else $(tabs[i].getAttribute('href')).scrollIntoView()};
 bar.onpointercancel=()=>{drag=false;bar.classList.remove('drag')};
 bar.addEventListener('click',e=>{if(moved){moved=false;e.preventDefault();e.stopPropagation();return}const i=tabs.indexOf(e.target.closest('#bar>*'));if(i>=0){pick(i);lock=Date.now()+900}},true);
-function sync(){pick($('#contacts').getBoundingClientRect().top<innerHeight*.7?2:$('#catalog').getBoundingClientRect().top<innerHeight*.4?1:0)}
+function sync(){pick($('#contacts').getBoundingClientRect().top<innerHeight*.7?3:$('#catalog').getBoundingClientRect().top<innerHeight*.4?1:0)}
 addEventListener('scroll',()=>{const y=scrollY;bar.classList.toggle('small',y>last&&y>200);last=y;if(!drag&&Date.now()>lock)sync()},{passive:true});
+$('#close').addEventListener('click',sync);$('#shade').addEventListener('click',sync);
 sync();
 </script></body></html>
